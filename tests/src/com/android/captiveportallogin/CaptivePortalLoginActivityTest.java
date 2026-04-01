@@ -86,6 +86,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.app.ActivityManager;
 import android.app.Instrumentation.ActivityResult;
 import android.app.KeyguardManager;
 import android.app.UiAutomation;
@@ -221,6 +222,7 @@ public class CaptivePortalLoginActivityTest {
     private static boolean sTestBrowserNotSupportCustomTab;
     private static ConditionVariable sDestroyedCv;
     private static long sMockCurrentTimeMs = 0;
+
     @Rule
     public final SetFeatureFlagsRule mSetFeatureFlagsRule =
             new SetFeatureFlagsRule((name, enabled) -> {
@@ -1784,11 +1786,30 @@ public class CaptivePortalLoginActivityTest {
         assumeTrue(isChromeDefaultBrowser());
         prepareRealCustomTabs();
         final UiDevice device = UiDevice.getInstance(getInstrumentation());
+        final Context context = getInstrumentation().getContext();
         final BySelector selector = By.clazz("android.widget.TextView")
-                .text(getInstrumentation().getContext().getString(R.string.action_bar_title,
-                        TEST_NC_SSID));
+                .text(context.getString(R.string.action_bar_title, TEST_NC_SSID));
         assertEventuallyTrue("The remote view was not found.", TEST_TIMEOUT_MS,
                 () -> device.findObject(selector) != null);
+
+        final NetworkCapabilities nc = sConnectivityManager.getNetworkCapabilities(mNetwork);
+        final NetworkCapabilities validatedNc = new NetworkCapabilities(nc);
+        validatedNc.setCapability(NET_CAPABILITY_VALIDATED, true);
+        doReturn(validatedNc).when(sConnectivityManager).getNetworkCapabilities(mNetwork);
+        notifyCapabilitiesChanged(validatedNc);
+
+        mActivityScenario.onActivity(activity -> {
+            context.getSystemService(ActivityManager.class).moveTaskToFront(activity.getTaskId(),
+                    0);
+        });
+
+        final BySelector validatedSelector = By.clazz("android.widget.TextView")
+                .text(context.getString(R.string.action_bar_title_validated, TEST_NC_SSID));
+        assertEventuallyTrue("The remote view was not updated after validation.", TEST_TIMEOUT_MS,
+                () -> device.findObject(validatedSelector) != null);
+
+        device.pressBack();
+        checkActivityEventuallyDestroyed();
     }
 
     @Test

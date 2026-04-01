@@ -238,6 +238,8 @@ public class CaptivePortalLoginActivity extends Activity {
     private CustomTabsMenuItemReceiver mCustomTabsMenuItemReceiver;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
+    private CustomTabsSession mCustomTabsSession;
+
     // Persistence across configuration changes, e.g. when the device is rotated, the
     // window is resized in multi-window mode, or a hardware keyboard is attached.
     // When this happens the app needs to know not to create a new custom tab, or it will
@@ -401,7 +403,8 @@ public class CaptivePortalLoginActivity extends Activity {
         public void onCustomTabsServiceConnected(@NonNull ComponentName name,
                 @NonNull CustomTabsClient client) {
             Log.d(TAG, "CustomTabs service connected");
-            final CustomTabsSession session = client.newSession(mParent.mPersistentState.mCallback);
+            mParent.mCustomTabsSession = client.newSession(mParent.mPersistentState.mCallback);
+            final CustomTabsSession session = mParent.mCustomTabsSession;
 
             final int size = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
                     24 /* dp */, mParent.getResources().getDisplayMetrics());
@@ -450,12 +453,8 @@ public class CaptivePortalLoginActivity extends Activity {
             for (Pair<String, PendingIntent> item : menuItems) {
                 builder.addMenuItem(item.first, item.second);
             }
+            builder.setSecondaryToolbarViews(mParent.getSecondaryToolbarViews(), null, null);
             final CustomTabsIntent customTabsIntent = builder.build();
-            final String signInText = mParent.getHeaderTitle();
-            final RemoteViews remoteViews = new RemoteViews(mParent.getPackageName(),
-                    R.layout.custom_tab_bottom_toolbar);
-            remoteViews.setTextViewText(R.id.bottom_toolbar_text, signInText);
-            builder.setSecondaryToolbarViews(remoteViews, null, null);
             customTabsIntent.intent.putExtra(CUSTOM_TAB_EXTRA_KEEPALIVE_SERVICE,
                     new Intent(mParent.getApplicationContext(),
                             CustomTabsKeepAliveService.class));
@@ -746,7 +745,7 @@ public class CaptivePortalLoginActivity extends Activity {
 
         getActionBar().setDisplayShowHomeEnabled(false);
         getActionBar().setElevation(0); // remove shadow
-        getActionBar().setTitle(getHeaderTitle());
+        getActionBar().setTitle(getNetworkDescription());
         getActionBar().setSubtitle("");
 
         // In webview mode, the captive portal login app does not want to draw below the
@@ -1200,6 +1199,20 @@ public class CaptivePortalLoginActivity extends Activity {
             // TODO: this should also work if called twice. For now done does nothing after the
             // first call.
             done(Result.DISMISSED);
+        }
+        updateToolbarViews();
+    }
+
+    private RemoteViews getSecondaryToolbarViews() {
+        final RemoteViews remoteViews = new RemoteViews(getPackageName(),
+                R.layout.custom_tab_bottom_toolbar);
+        remoteViews.setTextViewText(R.id.bottom_toolbar_text, getNetworkDescription());
+        return remoteViews;
+    }
+
+    private void updateToolbarViews() {
+        if (mUsingCustomTabs && mCustomTabsSession != null) {
+            mCustomTabsSession.setSecondaryToolbarViews(getSecondaryToolbarViews(), null, null);
         }
     }
 
@@ -1965,12 +1978,16 @@ public class CaptivePortalLoginActivity extends Activity {
         return findViewById(R.id.downloading_panel);
     }
 
-    private String getHeaderTitle() {
+    private String getNetworkDescription() {
         NetworkCapabilities nc = mCm.getNetworkCapabilities(mNetwork);
         final CharSequence networkName = getNetworkName(nc);
         if (TextUtils.isEmpty(networkName)
                 || nc == null || !nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+            // TODO: update this string to `browsing Ethernet/MobileNetwork` to reduce confusion"
             return getString(R.string.action_bar_label);
+        }
+        if (nc.hasCapability(NET_CAPABILITY_VALIDATED)) {
+            return getString(R.string.action_bar_title_validated, networkName);
         }
         return getString(R.string.action_bar_title, networkName);
     }
