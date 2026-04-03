@@ -22,7 +22,6 @@ import static android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED;
 import static com.android.captiveportallogin.CaptivePortalLoginFlags.CAPTIVE_PORTAL_CUSTOM_TABS;
 import static com.android.captiveportallogin.CaptivePortalLoginFlags.CAPTIVE_PORTAL_CUSTOM_TABS_WITH_MULTINETWORK_API;
 import static com.android.captiveportallogin.CaptivePortalLoginFlags.USE_ANY_CUSTOM_TAB_PROVIDER;
-import static com.android.captiveportallogin.CaptivePortalLoginFlags.USE_FULL_CUSTOM_TAB;
 import static com.android.captiveportallogin.DownloadService.isDirectlyOpenType;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_SUCCESS;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_UNWANTED;
@@ -56,7 +55,6 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Insets;
-import android.graphics.Rect;
 import android.net.CaptivePortal;
 import android.net.CaptivePortalData;
 import android.net.ConnectivityManager;
@@ -225,7 +223,6 @@ public class CaptivePortalLoginActivity extends Activity {
     // This member is just used in the UI thread model(e.g. onCreate and onDestroy), so non-final
     // should be fine.
     private boolean mCaptivePortalCustomTabsEnabled;
-    private boolean mFullCustomTabEnabled;
     private boolean mUseCustomTabWithMultiNetworkApi = true;
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     private boolean mUsingCustomTabs;
@@ -298,17 +295,6 @@ public class CaptivePortalLoginActivity extends Activity {
                 Log.d(TAG, "CCT navigation trigger network reevaluation");
                 mParent.mCaptivePortal.reevaluateNetwork();
             }
-            if (navigationEvent == TAB_HIDDEN && !mParent.mFullCustomTabEnabled) {
-                // Run on UI thread to make sure mIsResumed is correctly visible.
-                mParent.runOnUiThread(() -> {
-                    // The tab is hidden when the browser's activity is hidden: screen off,
-                    // home button, or press the close button on the tab. In the last case,
-                    // close the app. The activity behind the tab is only resumed in that case.
-                    if (mParent.mIsResumed) {
-                        mParent.finishAndRemoveTask();
-                    }
-                });
-            }
         }
 
         private static String navigationEventToString(int navigationEvent) {
@@ -326,9 +312,6 @@ public class CaptivePortalLoginActivity extends Activity {
         @Override
         public void onMinimized(@NonNull Bundle extras) {
             super.onMinimized(extras);
-            if (!mParent.mFullCustomTabEnabled) {
-                return;
-            }
             // Hide the app on minimize, as it would otherwise show the activity behind the tab
             mParent.runOnUiThread(() -> {
                 mParent.moveTaskToBack(true);
@@ -339,9 +322,6 @@ public class CaptivePortalLoginActivity extends Activity {
         @Override
         public void onUnminimized(@NonNull Bundle extras) {
             super.onUnminimized(extras);
-            if (!mParent.mFullCustomTabEnabled) {
-                return;
-            }
             mParent.runOnUiThread(() -> setExcludeFromRecents(false));
         }
 
@@ -423,28 +403,6 @@ public class CaptivePortalLoginActivity extends Activity {
             Log.d(TAG, "CustomTabs service connected");
             final CustomTabsSession session = client.newSession(mParent.mPersistentState.mCallback);
 
-            int availableSpace = -1;
-            if (!mParent.mFullCustomTabEnabled) {
-                // Note: this cannot support screen size changes (rotation) as there is no API to
-                // set the height after the initial start.
-                final View remainingSpaceView = mParent.findViewById(
-                        R.id.custom_tab_header_remaining_space);
-                availableSpace = remainingSpaceView.getHeight();
-                if (availableSpace < 100) {
-                    // If for some reason the height of the view can't be obtained, do not crash.
-                    // This used to happen when this code would run before the first layout pass.
-                    // This bug should be fixed now, but layout is notoriously difficult to get and
-                    // if for any reason there is still an issue it is better to use this estimate
-                    // than to crash.
-                    Log.wtf(TAG, "Remaining space can't be obtained. Layout not done ?");
-                    final Rect windowSize =
-                            mParent.getWindowManager().getCurrentWindowMetrics().getBounds();
-                    final int top = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
-                            96 /* dp */, mParent.getResources().getDisplayMetrics());
-                    availableSpace = (windowSize.bottom - windowSize.top) - top;
-                }
-            }
-
             final int size = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
                     24 /* dp */, mParent.getResources().getDisplayMetrics());
             final Bitmap emptyIcon = Bitmap.createBitmap(size /* width */, size /* height */,
@@ -487,27 +445,20 @@ public class CaptivePortalLoginActivity extends Activity {
                 builder.setNetwork(mParent.mNetwork);
             }
 
-            if (availableSpace > 0) {
-                builder.setInitialActivityHeightPx(availableSpace,
-                        CustomTabsIntent.ACTIVITY_HEIGHT_FIXED);
-            }
-
             // Add customized custom tabs menu items if any.
             final List<Pair<String, PendingIntent>> menuItems = mParent.getCustomTabsMenuItems();
             for (Pair<String, PendingIntent> item : menuItems) {
                 builder.addMenuItem(item.first, item.second);
             }
             final CustomTabsIntent customTabsIntent = builder.build();
-            if (mParent.mFullCustomTabEnabled) {
-                final String signInText = mParent.getHeaderTitle();
-                final RemoteViews remoteViews = new RemoteViews(mParent.getPackageName(),
-                        R.layout.custom_tab_bottom_toolbar);
-                remoteViews.setTextViewText(R.id.bottom_toolbar_text, signInText);
-                builder.setSecondaryToolbarViews(remoteViews, null, null);
-                customTabsIntent.intent.putExtra(CUSTOM_TAB_EXTRA_KEEPALIVE_SERVICE,
-                        new Intent(mParent.getApplicationContext(),
-                                CustomTabsKeepAliveService.class));
-            }
+            final String signInText = mParent.getHeaderTitle();
+            final RemoteViews remoteViews = new RemoteViews(mParent.getPackageName(),
+                    R.layout.custom_tab_bottom_toolbar);
+            remoteViews.setTextViewText(R.id.bottom_toolbar_text, signInText);
+            builder.setSecondaryToolbarViews(remoteViews, null, null);
+            customTabsIntent.intent.putExtra(CUSTOM_TAB_EXTRA_KEEPALIVE_SERVICE,
+                    new Intent(mParent.getApplicationContext(),
+                            CustomTabsKeepAliveService.class));
             // Remove Referrer Header from HTTP probe packet by setting an empty Uri
             // instance in EXTRA_REFERRER, make sure users using custom tabs have the
             // same experience as the custom tabs browser.
@@ -784,21 +735,6 @@ public class CaptivePortalLoginActivity extends Activity {
         });
     }
 
-    private void initializeCustomTabHeader() {
-        setContentView(R.layout.activity_custom_tab_header);
-        // No action bar as this activity implements its own UI instead, so it can display more
-        // useful information, e.g. about VPN or private DNS handling.
-        getActionBar().hide();
-        final TextView headerTitle = findViewById(R.id.custom_tab_header_title);
-        headerTitle.setText(getHeaderTitle());
-        // To figure out the initial activity height of the custom tab, the captive
-        // portal login app will leave space at the bottom and measure that space. Since
-        // the custom tab does not inset its view to fit the bottom system windows, the
-        // captive portal app also shouldn't so that the computation will match. Hence
-        // insetBottom = false.
-        setApplyWindowInsetsListener(R.id.custom_tab_header_top, false /* insetBottom */);
-    }
-
     private void initializeWebView() {
         // Also initializes proxy system properties.
         mCm.bindProcessToNetwork(mNetwork);
@@ -1063,8 +999,6 @@ public class CaptivePortalLoginActivity extends Activity {
                 CAPTIVE_PORTAL_CUSTOM_TABS);
         mCaptivePortalCustomTabsEnabled =
                 isCustomTabsFeatureKillSwitchOff && customTabsFeatureEnabled;
-        mFullCustomTabEnabled = mCaptivePortalCustomTabsEnabled && isFeatureNotChickenedOut(
-                USE_FULL_CUSTOM_TAB);
         mUserAgent =
                 getIntent().getStringExtra(ConnectivityManager.EXTRA_CAPTIVE_PORTAL_USER_AGENT);
         mUrlString = getIntent().getStringExtra(ConnectivityManager.EXTRA_CAPTIVE_PORTAL_URL);
@@ -1142,9 +1076,7 @@ public class CaptivePortalLoginActivity extends Activity {
         } else {
             mUseCustomTabWithMultiNetworkApi = isFeatureNotChickenedOut(
                     CAPTIVE_PORTAL_CUSTOM_TABS_WITH_MULTINETWORK_API) || !Build.isDebuggable();
-            if (mFullCustomTabEnabled) {
-                setTheme(androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog_Alert);
-            }
+            setTheme(androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog_Alert);
             enableEdgeToEdge();
 
             if (mCustomTabsMenuItemReceiver == null) {
@@ -1152,11 +1084,6 @@ public class CaptivePortalLoginActivity extends Activity {
                 registerCustomTabsMenuItemBroadcastReceiver(mCustomTabsMenuItemReceiver);
             }
 
-            if (mFullCustomTabEnabled) {
-                // full custom tab has the transparent style, only partial custom tab has the header
-            } else {
-                initializeCustomTabHeader();
-            }
             if (mPersistentState.mInstanceToken == null) {
                 mPersistentState.mInstanceToken = new Binder();
             }
@@ -1182,14 +1109,7 @@ public class CaptivePortalLoginActivity extends Activity {
                         mPersistentState.mServiceConnection = connection;
                     });
 
-            if (mFullCustomTabEnabled) {
-                layoutDone.complete(true);
-            } else {
-                final View remainingSpaceView = findViewById(
-                        R.id.custom_tab_header_remaining_space);
-                remainingSpaceView.getViewTreeObserver().addOnGlobalLayoutListener(
-                        () -> layoutDone.complete(true));
-            }
+            layoutDone.complete(true);
             if (mPersistentState.mServiceConnection != null) {
                 mPersistentState.mServiceConnection.reparent(this);
                 serviceConnected.complete(mPersistentState.mServiceConnection);
