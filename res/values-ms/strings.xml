@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Jangan gunakan rangkaian ini"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Log masuk ke rangkaian"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Log masuk ke %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Rangkaian yang anda cuba sertai mempunyai isu keselamatan."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Contohnya, halaman log masuk mungkin bukan milik organisasi yang ditunjukkan."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Selain itu, anda tidak boleh memintasi ralat ini kerana peranti sedang menjalankan VPN."</string>

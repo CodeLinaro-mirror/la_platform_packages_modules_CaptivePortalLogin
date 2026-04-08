@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Moenie hierdie netwerk gebruik nie"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Meld by netwerk aan"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Meld aan by %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Die netwerk waarby jy probeer aansluit, het sekuriteitkwessies."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Byvoorbeeld, die aanmeldbladsy behoort dalk nie aan die organisasie wat gewys word nie."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Daarbenewens is dit nie moontlik om hierdie fout te omseil nie omdat die toestel tans \'n VPN laat loop."</string>

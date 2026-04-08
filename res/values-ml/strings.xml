@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ഈ നെറ്റ്‌വർക്ക് ഉപയോഗിക്കരുത്"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"നെറ്റ്‌വർക്കിൽ സൈൻ ഇൻ ചെയ്യുക"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s എന്നതിലേക്ക് സൈൻ ഇൻ ചെയ്യുക"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"നിങ്ങൾ ചേരാൻ ശ്രമിക്കുന്ന നെറ്റ്‌വർക്കിൽ സുരക്ഷാ പ്രശ്‌നങ്ങളുണ്ടായിരിക്കാം."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ഉദാഹരണത്തിന്, കാണിച്ചിരിക്കുന്ന ഓർഗനൈസേഷന്റേതായിരിക്കില്ല ലോഗിൻ പേജ്."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"കൂടാതെ, ഉപകരണത്തിൽ നിലവിൽ VPN റൺ ചെയ്യുന്നതിനാൽ ഈ പിശകിനെ മറികടക്കാനാവില്ല."</string>

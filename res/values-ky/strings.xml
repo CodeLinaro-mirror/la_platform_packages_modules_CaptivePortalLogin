@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Бул тармак колдонулбасын"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Тармакка кирүү"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s аккаунтка кириңиз"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Кошулайын деген тармагыңызда коопсуздук көйгөйлөрү бар."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Мисалы, аккаунтка кирүү баракчасы көрсөтүлгөн уюмга таандык эмес болушу мүмкүн."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Мындан тышкары, бул катаны айланып өтүү мүмкүн эмес, анткени, түзмөк учурда VPN\'ди колдонууда."</string>

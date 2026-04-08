@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ይህን አውታረ መረብ አትጠቀምበት"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ወደ አውታረ መረብ በመለያ ይግቡ"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"ወደ %1$s ይግቡ"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"ለመቀላቀል እየሞከሩ ያሉት አውታረ መረብ የደህንነት ችግሮች አሉበት።"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ለምሳሌ፣ የመግቢያ ገጹ የሚታየው ድርጅት ላይሆን ይችላል።"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"በተጨማሪም፣ መሣሪያው በአሁኑ ጊዜ ቪፒኤን እያስሄደ ስለሆነ ይህን ስህተት አልፎ መሄድ አይቻልም።"</string>

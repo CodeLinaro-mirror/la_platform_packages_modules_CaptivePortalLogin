@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Nu folosi această rețea"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Conectează-te la rețea"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Conectează-te la %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Rețeaua la care încerci să te conectezi are probleme de securitate."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"De exemplu, este posibil ca pagina de conectare să nu aparțină organizației afișate."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"În plus, această eroare nu se poate evita, deoarece dispozitivul rulează acum o rețea VPN."</string>

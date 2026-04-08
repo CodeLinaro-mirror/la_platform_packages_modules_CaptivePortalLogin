@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Älä käytä tätä verkkoa"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Kirjaudu verkkoon"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Kirjaudu sisään kohteeseen %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Verkossa, johon yrität muodostaa yhteyttä, on turvallisuusongelmia."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Kirjautumissivu ei välttämättä kuulu näytetylle organisaatiolle."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Tätä virhettä ei myöskään voi ohittaa, koska laite käyttää tällä hetkellä VPN:ää."</string>

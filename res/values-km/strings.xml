@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"កុំ​ប្រើ​បណ្ដាញ​នេះ"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ចូលទៅបណ្ដាញ"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"ចូលទៅ %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"បណ្តាញដែលអ្នកកំពុងព្យាយាមចូលមានបញ្ហាសុវត្ថិភាព។"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ឧបករណ៍៖ ទំព័រចូលនេះអាចនឹងមិនមែនជាកម្មសិទ្ធិរបស់ស្ថាប័នដែលបានបង្ហាញនេះទេ។"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"បន្ថែមពីនេះ បញ្ហា​នេះ​មិនអាច​រំលង​បានទេ ដោយសារ​ឧបករណ៍​កំពុងដំណើរការ VPN។"</string>

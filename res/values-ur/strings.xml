@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"اس نیٹ ورک کا استعمال نہ کریں"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"نیٹ ورک میں سائن ان کریں"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"‏%1$s میں سائن ان کریں"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"جس نیٹ ورک میں آپ شامل ہونے کی کوشش کر رہے ہیں اس میں سیکیورٹی کے مسائل ہیں۔"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"مثال کے طور پر ہو سکتا ہے کہ لاگ ان صفحہ دکھائی گئی تنظیم سے تعلق نہ رکھتا ہو۔"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"‏اس کے علاوہ، اس خرابی کو بائی پاس کرنا ممکن نہیں ہے کیونکہ فی الحال آلہ ایک VPN چلا رہا ہے۔"</string>

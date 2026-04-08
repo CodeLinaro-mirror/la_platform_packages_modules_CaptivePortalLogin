@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ushbu tarmoqdan foydalanilmasin"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Tarmoqqa kirish"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s hisobiga kirish"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Siz ulanmoqchi bo‘lgan tarmoqda xavfsizlik bilan bog‘liq muammolar mavjud."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Masalan, tizimga kirish sahifasi ko‘rsatilgan tashkilotga tegishli bo‘lmasligi mumkin."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Bundan tashqari, bu xatoni chetlab oʻtish imkonsiz, chunki qurilma hozirda VPN ishlatmoqda."</string>

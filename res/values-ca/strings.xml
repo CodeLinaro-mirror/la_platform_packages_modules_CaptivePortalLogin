@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"No facis servir aquesta xarxa."</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Inicia la sessió a la xarxa"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Inicia la sessió a %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"La xarxa a què et vols connectar té problemes de seguretat."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Per exemple, la pàgina d\'inici de sessió podria no pertànyer a l\'organització que es mostra."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"A més, no es pot ometre l\'error perquè el dispositiu està executant una VPN en aquests moments."</string>

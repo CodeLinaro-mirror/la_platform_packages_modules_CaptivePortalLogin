@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Bu şəbəkəni istifadə etməyin"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Şəbəkəyə daxil olun"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Daxil olun: %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Qoşulmaq istədiyiniz şəbəkənin təhlükəsizlik problemləri var."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Məsələn, giriş səhifəsi göstərilən təşkilata aid olmaya bilər."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Bundan əlavə, cihazda hazırda VPN istifadə edildiyi üçün bu xətadan yan keçmək mümkün deyil."</string>

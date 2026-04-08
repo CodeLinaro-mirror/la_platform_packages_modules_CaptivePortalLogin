@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ikke bruk dette nettverket"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Logg på nettverk"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Logg på %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Nettverket du prøver å logge på, har sikkerhetsproblemer."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Det er for eksempel mulig at påloggingssiden kanskje ikke tilhører organisasjonen som vises."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"I tillegg er det ikke mulig å omgå denne feilen fordi enheten for øyeblikket kjører et VPN."</string>

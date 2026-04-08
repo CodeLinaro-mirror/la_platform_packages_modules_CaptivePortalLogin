@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Túto sieť nepoužívať"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Prihlásiť sa do siete"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Prihláste sa do služby %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"Sieť, ku ktorej sa pokúšate pripojiť, má problémy so zabezpečením"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Napríklad prihlasovacia stránka nemusí patriť uvedenej organizácii."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Okrem toho nie je možné túto chybu obísť, pretože zariadenie momentálne používa VPN."</string>

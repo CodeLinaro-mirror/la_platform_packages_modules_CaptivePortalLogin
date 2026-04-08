@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Non utilizzare questa rete"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Accedi alla rete"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Accedi a %1$s"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"La rete a cui stai tentando di accedere presenta problemi di sicurezza."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Ad esempio, la pagina di accesso potrebbe non appartenere all\'organizzazione indicata."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Inoltre, non è possibile ignorare questo errore perché sul dispositivo è attualmente in uso una VPN."</string>

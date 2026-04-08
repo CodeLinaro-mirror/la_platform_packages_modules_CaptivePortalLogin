@@ -6,6 +6,8 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"यो सञ्जाल प्रयोग नगर्नुहोस्"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"सञ्जालमा साइन इन गर्नुहोस्"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s मा साइन इन गर्नुहोस्"</string>
+    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
+    <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"तपाईँले सामेल हुन प्रयास गरिरहनु भएको नेटवर्कमा सुरक्षा मुद्दाहरू छन्।"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"उदाहरणका लागि, लग इन पृष्ठ देखाइएको संस्थाको नहुन सक्छ।"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"यसका अतिरिक्त, यो डिभाइसले हाल VPN प्रयोग गरिरहेको हुनाले यो त्रुटि बेवास्ता गरेर अगाडि बढ्न सम्भव छैन।"</string>
