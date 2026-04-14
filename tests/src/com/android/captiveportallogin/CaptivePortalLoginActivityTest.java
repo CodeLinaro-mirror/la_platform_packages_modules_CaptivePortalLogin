@@ -305,7 +305,16 @@ public class CaptivePortalLoginActivityTest {
 
         @Override
         public void unbindService(ServiceConnection conn) {
-            mDlServiceunbindCv.open();
+            if (mDownloadServiceBound.getNow(null) == conn) {
+                mDlServiceunbindCv.open();
+                return;
+            }
+
+            if (mCustomTabsServiceBound.getNow(null) == conn) {
+                return;
+            }
+
+            super.unbindService(conn);
         }
 
         @Override
