@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ఈ నెట్‌వర్క్‌ని ఉపయోగించవద్దు"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"నెట్‌వర్క్‌కి సైన్ ఇన్ చేయండి"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$sకి సైన్ ఇన్ చేయండి"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$sకు కనెక్ట్ అయింది"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"మీరు చేరడానికి ప్రయత్నిస్తున్న నెట్‌వర్క్ సెక్యూరిటీ సమస్యలను కలిగి ఉంది."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ఉదాహరణకు, లాగిన్ పేజీ చూపిన సంస్థకు చెందినది కాకపోవచ్చు."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"అదనంగా, పరికరం ప్రస్తుతం VPNను నడుపుతోంది కాబట్టి ఈ ఎర్రర్‌ను దాటవేయడం సాధ్యం కాదు."</string>

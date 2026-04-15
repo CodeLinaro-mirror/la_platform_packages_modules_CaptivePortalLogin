@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Не использовать эту сеть"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Регистрация в сети"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Войти: %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Выполнено подключение к сети \"%1$s\""</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Сеть, к которой вы хотите подключиться, небезопасна."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Например, страница входа в аккаунт может быть фиктивной."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Эту ошибку нельзя обойти, так как устройство подключено к VPN."</string>

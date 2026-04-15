@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"මෙම ජාලය භාවිතා කරන්න එපා"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ජාලයට පුරනය වන්න"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s වෙත පුරන්න"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s වෙත සම්බන්ධ විය"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"ඔබ සම්බන්ධ වීමට උත්සහ කරන ජාලයේ ආරක්ෂක ගැටළු ඇත."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"උදාහරණයක් ලෙස, පුරනය වන පිටුව පෙන්වා ඇති සංවිධානයට අයිති නැති විය හැක."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"අමතරව, උපාංගය දැනට VPN එකක් ධාවනය කරමින් සිටින නිසා මෙම දෝෂය මග හැරීමට හැකියාවක් නැත."</string>

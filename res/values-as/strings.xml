@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"এই নেটৱৰ্কটো ব্যৱহাৰ নকৰিব"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"নেটৱৰ্কত ছাইন ইন কৰক"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$st ছাইন ইন কৰক"</string>
+    <!-- String.format failed for translation -->
     <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
     <skip />
     <string name="ssl_error_warning" msgid="494203210316238046">"আপুনি সংযোগ কৰিবলৈ চেষ্টা কৰি থকা নেটৱৰ্কটোত সুৰক্ষাজনিত সমস্যা আছে।"</string>

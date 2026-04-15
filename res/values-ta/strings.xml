@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"இந்த நெட்வொர்க்கைப் பயன்படுத்த வேண்டாம்"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"நெட்வொர்க்கில் உள்நுழையவும்"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s இல் உள்நுழைக"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s உடன் இணைக்கப்பட்டது"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"நீங்கள் சேர முயற்சிக்கும் நெட்வொர்க்கில் பாதுகாப்புச் சிக்கல்கள் உள்ளன."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"எடுத்துக்காட்டாக, உள்நுழைவுப் பக்கமானது காட்டப்படும் அமைப்பிற்குச் சொந்தமானதாக இல்லாமல் இருக்கலாம்."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"மேலும், சாதனம் தற்போது VPNனில் இயங்குவதால் இந்தப் பிழையைத் தவிர்க்க முடியாது."</string>

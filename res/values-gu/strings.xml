@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"આ નેટવર્કનો ઉપયોગ કરશો નહીં"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"નેટવર્ક પર સાઇન ઇન કરો"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$sમાં સઇન ઇન કરો"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$sથી કનેક્ટ કર્યું"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"તમે જોડાવાનો પ્રયાસ કરી રહ્યાં છો તે નેટવર્કમાં સુરક્ષા સમસ્યાઓ છે."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ઉદાહરણ તરીકે, હોઈ શકે કે, લૉગ ઇન પેજ દર્શાવેલી સંસ્થાને સંબંધિત ન હોય."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"વૈકલ્પિક રીતે, આ ભૂલને બાયપાસ કરવાનું શક્ય નથી કારણ કે ડિવાઇસમાં હાલમાં VPN ચાલી રહ્યું છે."</string>

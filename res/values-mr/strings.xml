@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"हे नेटवर्क वापरू नका"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"नेटवर्क मध्‍ये साइन इन करा"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$sमध्‍ये साइन इन करा"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s शी कनेक्ट केले आहे"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"ज्या नेटवर्कमध्‍ये तुम्ही सामील होण्याचा प्रयत्न करीत आहात त्यात सुरक्षितता समस्या आहेत."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"उदाहरणार्थ, लॉगिन पेज कदाचित दर्शविलेल्या संस्थेशी संबंधित नसेल."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"त्यासोबतच, डिव्हाइस सध्या VPN रन करत असल्यामुळे ही एरर बायपास करता येणे शक्य नाही."</string>

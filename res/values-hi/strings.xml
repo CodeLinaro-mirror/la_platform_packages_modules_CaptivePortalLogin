@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"इस नेटवर्क का उपयोग न करें"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"नेटवर्क में साइन इन करें"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s में साइन इन करें"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s से कनेक्ट किया गया"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"आप जिस नेटवर्क में शामिल होने का प्रयास कर रहे हैं उसमें सुरक्षा समस्‍याएं हैं."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"उदाहरण के लिए, हो सकता है कि लॉगिन पृष्‍ठ दिखाए गए संगठन से संबद्ध ना हो."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"इसके अलावा, डिवाइस पर फ़िलहाल वीपीएन काम कर रहा है. इसलिए, इस गड़बड़ी को बायपास नहीं किया जा सकता."</string>
