@@ -219,6 +219,7 @@ public class CaptivePortalLoginActivityTest {
     private static final ArrayMap<String, Boolean> sFeatureFlags = new ArrayMap<>();
     private static boolean sIsMultiNetworkingSupportedByProvider;
     private static String sMockCustomTabsPackageName;
+    private static Integer sMockModuleVersion;
     private static boolean sTestBrowserNotSupportCustomTab;
     private static ConditionVariable sDestroyedCv;
     private static long sMockCurrentTimeMs = 0;
@@ -226,9 +227,13 @@ public class CaptivePortalLoginActivityTest {
     @Rule
     public final SetFeatureFlagsRule mSetFeatureFlagsRule =
             new SetFeatureFlagsRule((name, enabled) -> {
-                sFeatureFlags.put(name, enabled);
+                if (enabled == null) {
+                    sFeatureFlags.remove(name);
+                } else {
+                    sFeatureFlags.put(name, enabled);
+                }
                 return null;
-            }, (name) -> sFeatureFlags.getOrDefault(name, false));
+            }, (name) -> sFeatureFlags.getOrDefault(name, null));
     @Rule
     public final DevSdkIgnoreRule mIgnoreRule = new DevSdkIgnoreRule();
 
@@ -243,6 +248,14 @@ public class CaptivePortalLoginActivityTest {
         private final CompletableFuture<CustomTabsServiceConnection> mCustomTabsServiceBound =
                 new CompletableFuture<>();
         private final ConditionVariable mDlServiceunbindCv = new ConditionVariable(false);
+
+        @Override
+        long getModuleVersion() throws NameNotFoundException {
+            if (sMockModuleVersion != null) {
+                return sMockModuleVersion;
+            }
+            return super.getModuleVersion();
+        }
 
         @Override
         public Object getSystemService(String name) {
@@ -556,6 +569,7 @@ public class CaptivePortalLoginActivityTest {
         sMockCustomTabsClient = mock(CustomTabsClient.class);
         sMockCaptivePortalLoginMetrics = mock(CaptivePortalLoginMetrics.class);
         sMockCustomTabsPackageName = null;
+        sMockModuleVersion = null;
         sTestBrowserNotSupportCustomTab = false;
         sDestroyedCv = new ConditionVariable(false);
         sMockCurrentTimeMs = 0;
@@ -610,13 +624,23 @@ public class CaptivePortalLoginActivityTest {
 
     private Intent makeIntent(Context context, String url, boolean useClassicView,
             Parcelable captivePortal, Network network) {
-        return new Intent(context, InstrumentedCaptivePortalLoginActivity.class)
+        return makeIntent(context, url, useClassicView, captivePortal, network, null);
+    }
+
+    private Intent makeIntent(Context context, String url, boolean useClassicView,
+            Parcelable captivePortal, Network network, String optInValue) {
+        Intent intent = new Intent(context, InstrumentedCaptivePortalLoginActivity.class)
                 .setAction(ACTION_CAPTIVE_PORTAL_SIGN_IN)
                 .putExtra(EXTRA_CAPTIVE_PORTAL_URL, url)
                 .putExtra(EXTRA_NETWORK, network)
                 .putExtra(EXTRA_CAPTIVE_PORTAL_USER_AGENT, TEST_USERAGENT)
                 .putExtra(EXTRA_CAPTIVE_PORTAL, captivePortal)
                 .putExtra(EXTRA_USE_CLASSIC_VIEW, useClassicView);
+        if (optInValue != null) {
+            intent.putExtra(CaptivePortalLoginActivity.EXTRA_CAPTIVE_PORTAL_CUSTOM_TAB_OPT_IN,
+                    optInValue);
+        }
+        return intent;
     }
 
     private void initActivity(String url) {
@@ -633,9 +657,15 @@ public class CaptivePortalLoginActivityTest {
 
     private void initActivity(String url, boolean useClassicView, Network network,
             boolean notifyCapabilities) {
+        initActivity(url, useClassicView, network, notifyCapabilities, null /* optInValue */);
+    }
+
+    private void initActivity(String url, boolean useClassicView, Network network,
+            boolean notifyCapabilities, String optInValue) {
         final Context ctx = getInstrumentation().getContext();
         final Intent intent = makeIntent(ctx, url, useClassicView,
-                new MockCaptivePortal(), network);
+                new MockCaptivePortal(), network, optInValue);
+
         mActivityScenario = ActivityScenario.launch(intent);
         mActivityScenario.onActivity(activity -> {
             getInstrumentation().getUiAutomation().adoptShellPermissionIdentity(
@@ -1536,7 +1566,38 @@ public class CaptivePortalLoginActivityTest {
         verifyWebViewInitialization();
     }
 
+    private void stopAndDestroyActivity() throws Exception {
+        final UiDevice device = UiDevice.getInstance(getInstrumentation());
+        device.waitForIdle();
+        device.pressBack();
+        checkActivityEventuallyDestroyed();
+    }
 
+    @Test
+    public void testCaptivePortalUsingCustomTabs_optIn() throws Exception {
+        sIsMultiNetworkingSupportedByProvider = true;
+        sMockModuleVersion = 361335020;
+        mockCustomTabsPackage();
+        initActivity(TEST_URL, false /* useClassicView */, mNetwork, true /* notifyCapabilities */,
+                "361335020" /* optInValue */);
+        final MockCaptivePortal cp = getCaptivePortal();
+        assertEventuallyTrue("setDelegateUid was not called", TEST_TIMEOUT_MS,
+                () -> cp.mDelegateUidReceiver != null);
+        mActivityScenario.onActivity(a -> cp.mDelegateUidReceiver.onResult(null));
+
+        verify(sMockCustomTabsClient, timeout(TEST_TIMEOUT_MS)).newSession(any());
+        stopAndDestroyActivity();
+    }
+
+    @Test
+    public void testCaptivePortalUsingCustomTabs_optOut() throws Exception {
+        sIsMultiNetworkingSupportedByProvider = true;
+        sMockModuleVersion = 361335020;
+        mockCustomTabsPackage();
+        initActivity(TEST_URL, false /* useClassicView */, mNetwork, true /* notifyCapabilities */,
+                "371335020" /* optInValue */);
+        verifyWebViewInitialization();
+    }
 
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = false)

@@ -47,6 +47,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.ResolveInfo;
@@ -161,6 +162,9 @@ public class CaptivePortalLoginActivity extends Activity {
     private static final boolean DBG = true;
     private static final boolean VDBG = false;
 
+    @VisibleForTesting
+    static final String EXTRA_CAPTIVE_PORTAL_CUSTOM_TAB_OPT_IN =
+            "android.net.extra.CAPTIVE_PORTAL_CUSTOM_TAB_OPT_IN";
     // Copy this value from CaptivePortalData to avoid needing an API bump, which would slow
     // down this work by many months and have to be maintained forever. See the constant with
     // the same name in CaptivePortalData.
@@ -978,11 +982,12 @@ public class CaptivePortalLoginActivity extends Activity {
         final boolean optedInToCustomTabs;
         if (null == capportData) {
             mVenueFriendlyName = null;
-            optedInToCustomTabs = false;
         } else {
             mVenueFriendlyName = getVenueFriendlyName(capportData);
-            optedInToCustomTabs = isOptedInToCustomTabs(capportData);
         }
+        final String optInValue = getIntent().getStringExtra(
+                EXTRA_CAPTIVE_PORTAL_CUSTOM_TAB_OPT_IN);
+        optedInToCustomTabs = isOptedInToCustomTabs(capportData, optInValue);
 
         // Custom tabs can be enabled in three ways:
         //  1) By pushing the legacy CAPTIVE_PORTAL_CUSTOM_TABS flag to the device
@@ -2061,7 +2066,32 @@ public class CaptivePortalLoginActivity extends Activity {
         return linkProperties.getCaptivePortalData();
     }
 
-    private boolean isOptedInToCustomTabs(@NonNull final CaptivePortalData captivePortalData) {
+    @VisibleForTesting
+    long getModuleVersion() throws NameNotFoundException {
+        final PackageInfo captivePortalInfo = getPackageManager().getPackageInfo(
+                getPackageName(), 0 /* flags */);
+        return captivePortalInfo.getLongVersionCode();
+    }
+
+    private boolean isOptedInToCustomTabs(@Nullable final CaptivePortalData captivePortalData,
+            @Nullable String optInValue) {
+        if (optInValue != null) {
+            try {
+                final long minVersion = Long.parseLong(optInValue);
+                final long moduleVersion = getModuleVersion();
+                Log.d(TAG, String.format("cct opt-in String %d, module version %d, is opt-in: %b",
+                        minVersion, moduleVersion, moduleVersion >= minVersion));
+                return moduleVersion >= minVersion;
+            } catch (NumberFormatException e) {
+                Log.e(TAG, "Invalid opt-in value: " + optInValue, e);
+            } catch (NameNotFoundException e) {
+                Log.e(TAG, "Could not find our own package info", e);
+            }
+            return false;
+        }
+        if (captivePortalData == null) {
+            return false;
+        }
         return captivePortalData.getUserPortalUrlSource()
                 == CAPTIVE_PORTAL_DATA_SOURCE_CAPPORT_WITH_CUSTOM_TABS_OPTIN;
     }
