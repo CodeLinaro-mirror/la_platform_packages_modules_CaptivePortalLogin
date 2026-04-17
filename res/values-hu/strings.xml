@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ne használja ezt a hálózatot"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Bejelentkezés a hálózatba"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Bejelentkezés a következőbe: %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Csatlakoztatva a következőhöz: %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Biztonsági problémák vannak azzal a hálózattal, amelyhez csatlakozni szeretne."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Például lehet, hogy a bejelentkezési oldal nem a megjelenített szervezethez tartozik."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Továbbá nem lehetséges a hiba megkerülése, mert az eszköz jelenleg VPN-t használ."</string>

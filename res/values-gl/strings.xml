@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Non utilizar esta rede"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Inicia sesión na rede"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Iniciar sesión en %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Dispositivo conectado a %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"A rede á que tentas unirte ten problemas de seguranza."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Por exemplo, é posible que a páxina de inicio de sesión non pertenza á organización que se mostra."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Ademais, non é posible omitir este erro porque actualmente o dispositivo está executando unha VPN."</string>

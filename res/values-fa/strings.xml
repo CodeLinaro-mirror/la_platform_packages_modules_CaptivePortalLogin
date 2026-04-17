@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"از این شبکه استفاده نشود"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ورود به سیستم شبکه"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"‏ورود به سیستم %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"‏به ‎%1$s متصل شد"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"شبکه‌ای که می‌خواهید به آن بپیوندید مشکلات امنیتی دارد."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"به عنوان مثال، صفحه ورود به سیستم ممکن است متعلق به سازمان نشان داده شده نباشد."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"‏به‌علاوه، نمی‌توانید این خطا را دور بزنید، زیرا درحال‌حاضر دستگاه درحال استفاده از VPN است."</string>

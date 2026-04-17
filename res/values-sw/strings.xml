@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Usitumie mtandao huu"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Ingia katika mtandao"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Ingia katika akaunti ya %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Umeunganishwa kwenye %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Mtandao unaojaribu kujiunga nao una matatizo ya usalama."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Kwa mfano, ukurasa wa kuingia katika akaunti unaweza usiwe unamilikiwa na shirika lililoonyeshwa."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Pia, haiwezekani kuepuka hitilafu hii kwa sababu kifaa kinatumia VPN kwa sasa."</string>

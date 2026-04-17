@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"不使用這個網路"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"登入網路"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"登入 %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"已連線到「%1$s」"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"你嘗試加入的網路有安全問題。"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"例如，登入網頁中顯示的機構可能並非該網頁實際隸屬的機構。"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"另外，裝置目前正在執行 VPN，因此無法略過這項錯誤。"</string>

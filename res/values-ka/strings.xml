@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ეს ქსელი არ გამოიყენო"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ქსელში შესვლა"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s-ში შესვლა"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"დაკავშირებულია %1$s-თან"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"ქსელს, რომელზედაც მიერთებას ცდილობთ, უსაფრთხოების პრობლემები აქვს."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"მაგალითად, სისტემაში შესვლის გვერდი შეიძლება არ ეკუთვნოდეს ნაჩვენებ ორგანიზაციას."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"დამატებით, ამ შეცდომის გვერდის ავლა ვერ მოხერხდება, რადგან მოწყობილობაზე ამჟამად გაშვებულია VPN."</string>

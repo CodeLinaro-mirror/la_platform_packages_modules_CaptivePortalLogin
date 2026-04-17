@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"عدم استخدام هذه الشبكة"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"تسجيل الدخول إلى الشبكة"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"‏سجّل الدخول إلى %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"‏تم الاتصال بشبكة %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"الشبكة التي تحاول الانضمام إليها بها مشاكل أمنية."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"على سبيل المثال، قد لا تنتمي صفحة تسجيل الدخول إلى المنظمة المعروضة."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"‏بالإضافة إلى ذلك، لا يمكن تجاوز هذا الخطأ لأن الجهاز يعمل الآن من خلال شبكة VPN."</string>

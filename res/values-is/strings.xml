@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ekki nota þetta net"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Skrá inn á net"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Skrá inn á %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Tengt við %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Öryggisvandamál eru á netinu sem þú ert að reyna að tengjast."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Til dæmis getur verið að innskráningarsíðan tilheyri ekki fyrirtækinu sem birtist."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Auk þess er ekki hægt að hunsa þessa villu vegna þess að kveikt er á VPN í tækinu."</string>

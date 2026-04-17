@@ -6,8 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Không sử dụng mạng này"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Đăng nhập vào mạng"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Đăng nhập vào %1$s"</string>
-    <!-- no translation found for action_bar_title_validated (2655501233290014456) -->
-    <skip />
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Đã kết nối với %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Mạng mà bạn đang cố gắng tham gia có vấn đề về bảo mật."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Ví dụ, trang đăng nhập có thể không thuộc về tổ chức được hiển thị."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Ngoài ra, bạn không thể bỏ qua lỗi này do thiết bị hiện đang chạy một mạng riêng ảo (VPN)."</string>
