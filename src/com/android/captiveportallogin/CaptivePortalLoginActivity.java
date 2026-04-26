@@ -1992,9 +1992,7 @@ public class CaptivePortalLoginActivity extends Activity {
             return getString(R.string.action_bar_label);
         }
         if (nc.hasCapability(NET_CAPABILITY_VALIDATED)) {
-            // TODO: enable the new text after the i18n support is completed
-            //  return getString(R.string.action_bar_title_validated, networkName);
-            return getString(R.string.action_bar_title, networkName);
+            return getString(R.string.action_bar_title_validated, networkName);
         }
         return getString(R.string.action_bar_title, networkName);
     }
