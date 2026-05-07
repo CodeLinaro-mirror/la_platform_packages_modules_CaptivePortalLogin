@@ -23,7 +23,6 @@ java_defaults {
     name: "CaptivePortalLoginDefaults",
     sdk_version: "module_current",
     min_sdk_version: "31",
-    target_sdk_version: "current", // Keep in sync with CaptivePortalLoginTests
     lint: {
         strict_updatability_linting: true,
     },
