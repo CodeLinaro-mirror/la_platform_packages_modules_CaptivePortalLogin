@@ -615,7 +615,6 @@ public class CaptivePortalLoginActivityTest {
             // Note this may sometimes block for 45 seconds until
             // https://github.com/android/android-test/issues/676 is fixed
             mActivityScenario.close();
-            getInstrumentation().getUiAutomation().dropShellPermissionIdentity();
         }
         getInstrumentation().getUiAutomation().setOnAccessibilityEventListener(null);
         getInstrumentation().getContext().getSystemService(ConnectivityManager.class)
@@ -677,8 +676,6 @@ public class CaptivePortalLoginActivityTest {
 
         mActivityScenario = ActivityScenario.launch(intent);
         mActivityScenario.onActivity(activity -> {
-            getInstrumentation().getUiAutomation().adoptShellPermissionIdentity(
-                    android.Manifest.permission.POST_NOTIFICATIONS);
             ctx.getSystemService(KeyguardManager.class).requestDismissKeyguard(activity, null);
             // Dismiss dialogs or notification shade, so the test can interact with the activity.
             activity.sendBroadcast(new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
