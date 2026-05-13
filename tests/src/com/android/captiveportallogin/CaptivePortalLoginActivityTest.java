@@ -17,6 +17,7 @@
 package com.android.captiveportallogin;
 
 import static android.Manifest.permission.MANAGE_TEST_NETWORKS;
+import static android.Manifest.permission.NETWORK_SETTINGS;
 import static android.app.Activity.RESULT_OK;
 import static android.content.Intent.ACTION_CREATE_DOCUMENT;
 import static android.content.pm.PackageManager.FEATURE_WIFI;
@@ -1926,13 +1927,15 @@ public class CaptivePortalLoginActivityTest {
         doNothing().when(sConnectivityManager).unregisterNetworkCallback(any(
                 ConnectivityManager.NetworkCallback.class));
 
-        prepareRealCustomTabs(testUrl, wifiNetwork);
-
         final UiDevice device = UiDevice.getInstance(getInstrumentation());
 
-        final BySelector titleSelector = By.text("Test Captive Portal Login");
-        assertNotNull("Page title should be visible",
-                device.wait(Until.findObject(titleSelector), TEST_TIMEOUT_MS));
+        runAsShell(NETWORK_SETTINGS, () -> {
+            prepareRealCustomTabs(testUrl, wifiNetwork);
+
+            final BySelector titleSelector = By.text("Test Captive Portal Login");
+            assertNotNull("Page title should be visible",
+                    device.wait(Until.findObject(titleSelector), TEST_TIMEOUT_MS));
+        });
 
         final BySelector corsSelector = By.text("CORS SUCCESS");
         assertNotNull("CORS should succeed",
