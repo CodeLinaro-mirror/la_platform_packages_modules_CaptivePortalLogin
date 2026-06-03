@@ -44,8 +44,6 @@ import java.lang.annotation.RetentionPolicy;
  * Class to record the captive portal related metrics into statsd.
  *
  * This class is not thread-safe, and should always be accessed from the same thread.
- *
- * @hide
  */
 public class CaptivePortalLoginMetrics {
     private int mUid;
