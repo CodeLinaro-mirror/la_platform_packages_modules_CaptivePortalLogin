@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Бул тармак колдонулбасын"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Тармакка кирүү"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s аккаунтка кириңиз"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s түзмөгүнө туташты"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Кошулайын деген тармагыңызда коопсуздук көйгөйлөрү бар."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Мисалы, аккаунтка кирүү баракчасы көрсөтүлгөн уюмга таандык эмес болушу мүмкүн."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Мындан тышкары, бул катаны айланып өтүү мүмкүн эмес, анткени, түзмөк учурда VPN\'ди колдонууда."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Дарек:"</string>
     <string name="page_info" msgid="46593086046896385">"Барак жөнүндө маалымат"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Эски интерфейсти колдонуу"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Классикалык көрүнүштү колдонуу"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s жүктөлүп алынууда"</string>
     <string name="download_completed" msgid="5430865338124330584">"Жүктөп алуу аяктады"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s жүктөлүп алынган жок"</string>

@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ບໍ່​ໃຊ້​ເຄືອ​ຂ່າຍ​ນີ້"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ລົງຊື່ເຂົ້າເຄືອຂ່າຍ"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"ເຂົ້າສູ່ລະບົບ %1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"ເຄືອ​ຂ່າຍ​ທີ່​ທ່ານ​ກຳ​ລັງ​ເຂົ້າ​ຮ່ວມ​ມີ​ບັນ​ຫາ​ຄວາມ​ປອດ​ໄພ."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ຕົວ​ຢ່າງ, ໜ້າ​ລົງ​ຊື່​ເຂົ້າ​ໃຊ້​ອາດ​ຈະ​ບໍ່​ເປັນ​ຂອງ​ອົງ​ການ​ທີ່​ສະ​ແດງ​ຂຶ້ນ."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"ນອກຈາກນັ້ນ, ມັນຍັງບໍ່ສາມາດຂ້າມຂໍ້ຜິດພາດນີ້ໄດ້ເນື່ອງຈາກຕອນນີ້ອຸປະກອນກຳລັງໃຊ້ VPN ຢູ່."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"ທີ່ຢູ່:"</string>
     <string name="page_info" msgid="46593086046896385">"ຂໍ້ມູນໜ້າ"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"ໃຊ້ສ່ວນຕິດຕໍ່ເກົ່າ"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"ໃຊ້ມຸມມອງແບບຄລາດສິກ"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"ກຳລັງດາວໂຫຼດ %s"</string>
     <string name="download_completed" msgid="5430865338124330584">"ດາວໂຫຼດສຳເລັດແລ້ວ"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"ບໍ່ສາມາດດາວໂຫຼດ %1$s ໄດ້"</string>

@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Netzwerk nicht verwenden"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Im Netzwerk anmelden"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"In %1$s anmelden"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Mit %1$s verbunden"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Im Netzwerk, zu dem du eine Verbindung herstellen möchtest, liegen Sicherheitsprobleme vor."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Beispiel: Die Log-in-Seite gehört eventuell nicht zur angezeigten Organisation."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Außerdem ist es nicht möglich, diese Fehlermeldung zu umgehen, weil auf dem Gerät derzeit ein VPN ausgeführt wird."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Adresse:"</string>
     <string name="page_info" msgid="46593086046896385">"Seiteninformationen"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Alte Oberfläche verwenden"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Klassische Ansicht verwenden"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s wird heruntergeladen"</string>
     <string name="download_completed" msgid="5430865338124330584">"Download abgeschlossen"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s konnte nicht heruntergeladen werden"</string>

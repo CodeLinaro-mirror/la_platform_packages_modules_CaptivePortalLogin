@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ushbu tarmoqdan foydalanilmasin"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Tarmoqqa kirish"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s hisobiga kirish"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Bunga ulandi: %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Siz ulanmoqchi bo‘lgan tarmoqda xavfsizlik bilan bog‘liq muammolar mavjud."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Masalan, tizimga kirish sahifasi ko‘rsatilgan tashkilotga tegishli bo‘lmasligi mumkin."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Bundan tashqari, bu xatoni chetlab oʻtish imkonsiz, chunki qurilma hozirda VPN ishlatmoqda."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Manzil:"</string>
     <string name="page_info" msgid="46593086046896385">"Sahifa haqida"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Eski interfeysdan foydalanish"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Klassik rejimni ishlatish"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Yuklab olinmoqda: %1$s"</string>
     <string name="download_completed" msgid="5430865338124330584">"Yuklab olindi"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Yuklab olinmadi: %1$s"</string>

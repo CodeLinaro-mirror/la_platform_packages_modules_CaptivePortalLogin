@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Non utilizzare questa rete"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Accedi alla rete"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Accedi a %1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Connesso alla rete %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"La rete a cui stai tentando di accedere presenta problemi di sicurezza."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Ad esempio, la pagina di accesso potrebbe non appartenere all\'organizzazione indicata."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Inoltre, non è possibile ignorare questo errore perché sul dispositivo è attualmente in uso una VPN."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Indirizzo:"</string>
     <string name="page_info" msgid="46593086046896385">"Informazioni sulla pagina"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Utilizza l\'interfaccia precedente"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Utilizza visualizzazione classica"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Download di %1$s"</string>
     <string name="download_completed" msgid="5430865338124330584">"Download completato"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Impossibile scaricare %1$s"</string>

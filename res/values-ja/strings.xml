@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"このネットワークを使用しない"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ネットワークにログイン"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s にログイン"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s に接続しました"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"接続しようとしているネットワークにセキュリティの問題があります。"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"たとえば、ログインページが表示されている組織に属していない可能性があります。"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"また、デバイスで現在 VPN が実行されているため、このエラーを回避することはできません。"</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"メールアドレス:"</string>
     <string name="page_info" msgid="46593086046896385">"ページ情報"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"以前のインターフェースを使用する"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"従来のビューを使用"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s をダウンロードしています"</string>
     <string name="download_completed" msgid="5430865338124330584">"ダウンロードが完了しました"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s をダウンロードできませんでした"</string>

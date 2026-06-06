@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"不要使用這個網絡"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"登入網絡"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"登入「%1$s」"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"已連線至「%1$s」"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"你正在嘗試加入的網絡有安全性問題。"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"例如，登入頁面並不屬於所顯示的機構。"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"此外，由於裝置目前正在執行 VPN，因此無法略過此錯誤。"</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"電郵地址："</string>
     <string name="page_info" msgid="46593086046896385">"頁面資料"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"使用舊介面"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"使用傳統版檢視模式"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"正在下載「%1$s」"</string>
     <string name="download_completed" msgid="5430865338124330584">"下載完成"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"無法下載「%1$s」"</string>

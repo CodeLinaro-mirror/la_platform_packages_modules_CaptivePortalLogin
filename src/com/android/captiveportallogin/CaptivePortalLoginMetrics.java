@@ -17,6 +17,8 @@
 package com.android.captiveportallogin;
 
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED;
+import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__APP_EVENT__CAPTIVE_PORTAL_LOGIN_APP_EVENT_DONE;
+import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__APP_EVENT__CAPTIVE_PORTAL_LOGIN_APP_EVENT_STARTED;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_SUCCESS;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_UNKNOWN;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_UNWANTED;
@@ -27,7 +29,7 @@ import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLogi
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_NOT_SUPPORT_MULTI_NETWORK;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_RUNNING_ANDROID_R;
 import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_UNKNOWN;
-import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_USE_OLD_INTERFACE;
+import static com.android.os.corenetworking.captiveportallogin.CaptivePortalLoginStatsLog.CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_USE_CLASSIC_VIEW;
 
 import android.os.Process;
 
@@ -42,13 +44,12 @@ import java.lang.annotation.RetentionPolicy;
  * Class to record the captive portal related metrics into statsd.
  *
  * This class is not thread-safe, and should always be accessed from the same thread.
- *
- * @hide
  */
 public class CaptivePortalLoginMetrics {
     private int mUid;
     private int mCaptivePortalResult;
     private int mCaptivePortalUsingWebviewReason;
+    private long mDurationMs;
 
     public CaptivePortalLoginMetrics() {
         mUid = Process.INVALID_UID;
@@ -77,7 +78,7 @@ public class CaptivePortalLoginMetrics {
         CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_NOT_SUPPORT_CCT,
         CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_NOT_SUPPORT_MULTI_NETWORK,
         CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_PRIVATE_DNS_ENABLED_V_AND_BELOW,
-        CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_USE_OLD_INTERFACE
+        CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_USE_CLASSIC_VIEW
         // TODO: add new enum here
     })
     @Retention(RetentionPolicy.SOURCE)
@@ -116,12 +117,33 @@ public class CaptivePortalLoginMetrics {
     }
 
     /**
+     * Set the duration in milliseconds taken to complete the captive portal login.
+     */
+    public void setDurationMs(final long durationMs) {
+        mDurationMs = durationMs;
+    }
+
+    /**
      * Write the CaptivePortalLoginReported proto into statsd.
      */
     public void statsWrite() {
         CaptivePortalLoginStatsLog.write(CAPTIVE_PORTAL_LOGIN_REPORTED,
                 mUid,
                 mCaptivePortalResult,
-                mCaptivePortalUsingWebviewReason);
+                mCaptivePortalUsingWebviewReason,
+                CAPTIVE_PORTAL_LOGIN_REPORTED__APP_EVENT__CAPTIVE_PORTAL_LOGIN_APP_EVENT_DONE,
+                mDurationMs);
+    }
+
+    /**
+     * Log the app start event into statsd.
+     */
+    public void logAppStart() {
+        CaptivePortalLoginStatsLog.write(CAPTIVE_PORTAL_LOGIN_REPORTED,
+                android.os.Process.INVALID_UID,
+                CAPTIVE_PORTAL_LOGIN_REPORTED__PORTAL_RESULT__CAPTIVE_PORTAL_RESULT_UNKNOWN,
+                CAPTIVE_PORTAL_LOGIN_REPORTED__REASON__REASON_UNKNOWN,
+                CAPTIVE_PORTAL_LOGIN_REPORTED__APP_EVENT__CAPTIVE_PORTAL_LOGIN_APP_EVENT_STARTED,
+                0 /* durationMs */);
     }
 }

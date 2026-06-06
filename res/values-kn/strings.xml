@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"ಈ ನೆಟ್‌ವರ್ಕ್ ಬಳಸಬೇಡಿ"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s ಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲಾಗಿದೆ"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"ನೀವು ಸೇರಬೇಕೆಂದಿರುವ ನೆಟ್‌ವರ್ಕ್ ಭದ್ರತೆ ಸಮಸ್ಯೆಗಳನ್ನು ಹೊಂದಿದೆ."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"ಉದಾಹರಣೆಗೆ, ಲಾಗಿನ್ ಪುಟವು ತೋರಿಸಲಾಗಿರುವ ಸಂಸ್ಥೆಗೆ ಸಂಬಂಧಿಸಿರುವುದಿಲ್ಲ."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"ಮಾತ್ರವಲ್ಲದೆ, ಈ ಸಾಧನವು ಪ್ರಸ್ತುತ, VPN ಅನ್ನು ರನ್ ಮಾಡುತ್ತಿರುವುದರಿಂದಾಗಿ ಈ ದೋಷ ಎದುರಾಗದಂತೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"ವಿಳಾಸ:"</string>
     <string name="page_info" msgid="46593086046896385">"ಪುಟದ ಮಾಹಿತಿ"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"ಹಳೆಯ ಇಂಟರ್‌ಫೇಸ್ ಅನ್ನು ಬಳಸಿ"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"ಕ್ಲಾಸಿಕ್ ವೀಕ್ಷಣೆಯನ್ನು ಬಳಸಿ"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"</string>
     <string name="download_completed" msgid="5430865338124330584">"ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿದೆ"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"</string>

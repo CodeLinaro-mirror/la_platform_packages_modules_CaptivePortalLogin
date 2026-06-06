@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Չօգտագործել այս ցանցը"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Մուտք գործել ցանց"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Մուտք գործել %1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Միացված է %1$s-ին"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Ցանցը, որին փորձում եք միանալ, անվտանգության խնդիրներ ունի:"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Օրինակ՝ մուտքի էջը կարող է ցուցադրված կազմակերպության էջը չլինել:"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Բացի այդ, այս սխալը հնարավոր չէ շրջանցել, քանի որ սարքն այժմ VPN է աշխատացնում։"</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Հասցե՝"</string>
     <string name="page_info" msgid="46593086046896385">"Էջի մասին"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Օգտագործել հին ինտերֆեյսը"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Օգտագործել դասական դիտակերպը"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Ներբեռնվում է %1$s ֆայլը"</string>
     <string name="download_completed" msgid="5430865338124330584">"Ներբեռնումն ավարտվեց"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Չհաջողվեց ներբեռնել %1$s ֆայլը"</string>

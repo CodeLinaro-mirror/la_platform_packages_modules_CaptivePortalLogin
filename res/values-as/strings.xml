@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"এই নেটৱৰ্কটো ব্যৱহাৰ নকৰিব"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"নেটৱৰ্কত ছাইন ইন কৰক"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$st ছাইন ইন কৰক"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$sৰ সৈতে সংযোগ কৰা হৈছে"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"আপুনি সংযোগ কৰিবলৈ চেষ্টা কৰি থকা নেটৱৰ্কটোত সুৰক্ষাজনিত সমস্যা আছে।"</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"উদাহৰণস্বৰূপে, আপোনাক দেখুওৱা লগ ইনৰ পৃষ্ঠাটো প্ৰতিষ্ঠানটোৰ নিজা নহ\'বও পাৰে।"</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"ইয়াৰ উপৰি, ডিভাইচটোৱে বৰ্তমান এটা ভিপিএন চলাই থকাৰ বাবে এই আসোঁৱাহটো বাইপাছ কৰা সম্ভৱ নহয়।"</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"ঠিকনা:"</string>
     <string name="page_info" msgid="46593086046896385">"পৃষ্ঠাৰ তথ্য"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"পুৰণি ইণ্টাৰফে’চ ব্যৱহাৰ কৰক"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"ক্লাছিক ভিউ ব্যৱহাৰ কৰক"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s ডাউনল\'ড কৰি থকা হৈছে"</string>
     <string name="download_completed" msgid="5430865338124330584">"ডাউনল\'ড সম্পূর্ণ হ\'ল"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s ডাউনল\'ড কৰিব পৰা নগ\'ল"</string>

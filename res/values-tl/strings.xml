@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Huwag gamitin ang network na ito"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Mag-sign in sa network"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Mag-sign in sa %1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Nakakonekta sa %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"May mga isyu sa seguridad ang network kung saan mo sinusubukang sumali."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Halimbawa, maaaring hindi sa organisasyong ipinapakita ang page sa pag-log in."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Bilang karagdagan, hindi maba-bypass ang error na ito dahil kasalukuyang nagpapatakbo ng VPN ang device."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Address:"</string>
     <string name="page_info" msgid="46593086046896385">"Impormasyon ng page"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Gumamit ng lumang interface"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Gumamit ng classic view"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Dina-download ang %1$s"</string>
     <string name="download_completed" msgid="5430865338124330584">"Tapos na ang pag-download"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Hindi na-download ang %1$s"</string>

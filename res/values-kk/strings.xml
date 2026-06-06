@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Осы желіні пайдаланбау"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Желіге кіру"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"%1$s жүйесіне кіру"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"%1$s құрылғысымен байланыстырылды"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Қосылайын деп жатқан желіңіз қауіпсіз болуы мүмкін."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Мысалы, кіру беті көрсетілген ұйымға тиесілі болмауы мүмкін."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Сонымен қатар құрылғыда қазір VPN қосулы болғандықтан, бұл қатені елемей өту мүмкін емес."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Мекенжай:"</string>
     <string name="page_info" msgid="46593086046896385">"Бет туралы ақпарат"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Ескі интерфейсті пайдалану"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Классикалық көріністі пайдалану"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"%1$s жүктеп алынып жатыр."</string>
     <string name="download_completed" msgid="5430865338124330584">"Жүктеп алынды."</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"%1$s жүктеп алынбады."</string>

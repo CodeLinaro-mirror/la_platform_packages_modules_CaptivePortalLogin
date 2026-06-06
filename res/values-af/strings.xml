@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Moenie hierdie netwerk gebruik nie"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Meld by netwerk aan"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Meld aan by %1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Gekoppel aan %1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Die netwerk waarby jy probeer aansluit, het sekuriteitkwessies."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Byvoorbeeld, die aanmeldbladsy behoort dalk nie aan die organisasie wat gewys word nie."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Daarbenewens is dit nie moontlik om hierdie fout te omseil nie omdat die toestel tans \'n VPN laat loop."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Adres:"</string>
     <string name="page_info" msgid="46593086046896385">"Bladsy-inligting"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Gebruik ou koppelvlak"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Gebruik klassieke aansig"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Laai tans %1$s af"</string>
     <string name="download_completed" msgid="5430865338124330584">"Aflaai is voltooi"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Kon %1$s nie aflaai nie"</string>

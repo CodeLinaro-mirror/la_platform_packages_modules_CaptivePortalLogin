@@ -6,6 +6,7 @@
     <string name="action_do_not_use_network" msgid="6324702363356892396">"Ungasebenzisi le nethiwekhi"</string>
     <string name="action_bar_label" msgid="2023171629563754892">"Ngena ngemvume kunethiwekhi"</string>
     <string name="action_bar_title" msgid="2566334512545554724">"Ngena ngemvume ku-%1$s"</string>
+    <string name="action_bar_title_validated" msgid="2655501233290014456">"Ixhunywe ku-%1$s"</string>
     <string name="ssl_error_warning" msgid="494203210316238046">"Inethiwekhi ozama ukuyijoyina inezinkinga zokuvikela."</string>
     <string name="ssl_error_example" msgid="4574594291839092653">"Isibonelo, ikhasi lokungena ngemvume kungenzeka lingelenhlangano ebonisiwe."</string>
     <string name="no_bypass_error_vpnwarning" msgid="5263739853101734851">"Ngokungeziwe, ngeke kwenzeke ukudlula leli phutha ngoba okwamanje idivayisi isebenzisa i-VPN."</string>
@@ -25,6 +26,7 @@
     <string name="page_info_address" msgid="1290683284404217554">"Ikheli:"</string>
     <string name="page_info" msgid="46593086046896385">"Ulwazi lekhasi"</string>
     <string name="action_use_old_interface" msgid="6140392789310499295">"Sebenzisa isixhumi esibonakalayo sakudala"</string>
+    <string name="action_use_classic_view" msgid="948846396167837386">"Sebenzisa idlela yokubheka yakudala"</string>
     <string name="downloading_paramfile" msgid="685182551665849043">"Ilanda okungu-%1$s"</string>
     <string name="download_completed" msgid="5430865338124330584">"Ukulanda kuqedile"</string>
     <string name="error_downloading_paramfile" msgid="2431082160412515409">"Ayikwazanga ukulanda okungu-%1$s"</string>

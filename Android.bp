@@ -22,8 +22,7 @@ package {
 java_defaults {
     name: "CaptivePortalLoginDefaults",
     sdk_version: "module_current",
-    min_sdk_version: "30",
-    target_sdk_version: "36", // Keep in sync with CaptivePortalLoginTests
+    min_sdk_version: "31",
     lint: {
         strict_updatability_linting: true,
     },
@@ -41,9 +40,11 @@ android_library {
     ],
     static_libs: [
         "androidx.annotation_annotation",
+        "androidx.appcompat_appcompat",
         "androidx.browser_browser",
         "androidx.legacy_legacy-support-core-ui",
         "captiveportal-lib",
+        "com.android.captiveportallogin.flags.flags-aconfig-java",
         "metrics-constants-protos",
         "modules-utils-build",
         "net-utils-connectivity-apks",
@@ -58,11 +59,16 @@ android_library {
     manifest: "AndroidManifest.xml",
 }
 
+filegroup {
+    name: "CaptivePortalLoginJarJarExcludes",
+    srcs: ["jarjar-excludes.txt"],
+}
+
 java_genrule {
     name: "CaptivePortalLoginJarJarRules",
     tool_files: [
         ":CaptivePortalLoginLib{.jar}",
-        "jarjar-excludes.txt",
+        ":CaptivePortalLoginJarJarExcludes",
     ],
     tools: [
         "jarjar-rules-generator",
@@ -70,7 +76,7 @@ java_genrule {
     out: ["CaptivePortalLoginJarJarRules.txt"],
     cmd: "$(location jarjar-rules-generator) " +
         "$(location :CaptivePortalLoginLib{.jar}) " +
-        "--excludes $(location jarjar-excludes.txt) " +
+        "--excludes $(location :CaptivePortalLoginJarJarExcludes) " +
         "--prefix com.android.captiveportallogin " +
         "--output $(out)",
     visibility: [
@@ -96,7 +102,6 @@ android_library {
     defaults: ["CaptivePortalLoginDefaults"],
     static_libs: [
         "CaptivePortalLoginLib",
-        "net-tests-utils",
     ],
     lint: {
         strict_updatability_linting: true,
@@ -110,4 +115,18 @@ genrule {
         " --javaPackage com.android.os.corenetworking.captiveportallogin --javaClass CaptivePortalLoginStatsLog" +
         " --minApiLevel 30",
     out: ["com/android/os/corenetworking/captiveportallogin/CaptivePortalLoginStatsLog.java"],
+}
+
+aconfig_declarations {
+    name: "captiveportallogin.flags",
+    package: "com.android.captiveportallogin.flags",
+    container: "CaptivePortalLogin",
+    srcs: ["flags.aconfig"],
+}
+
+java_aconfig_library {
+    name: "com.android.captiveportallogin.flags.flags-aconfig-java",
+    aconfig_declarations: "captiveportallogin.flags",
+    defaults: ["framework-minus-apex-aconfig-java-defaults"],
+    min_sdk_version: "31",
 }
