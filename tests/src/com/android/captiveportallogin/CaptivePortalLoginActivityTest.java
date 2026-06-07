@@ -1872,7 +1872,7 @@ public class CaptivePortalLoginActivityTest {
         });
 
         final BySelector validatedSelector = By.clazz("android.widget.TextView")
-                .text(context.getString(R.string.action_bar_title, TEST_NC_SSID));
+                .text(context.getString(R.string.action_bar_title_validated, TEST_NC_SSID));
         assertEventuallyTrue("The remote view was not updated after validation.", TEST_TIMEOUT_MS,
                 () -> device.findObject(validatedSelector) != null);
 
