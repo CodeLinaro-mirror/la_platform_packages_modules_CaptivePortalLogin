@@ -36,7 +36,6 @@ android_library {
     defaults: ["CaptivePortalLoginDefaults"],
     srcs: [
         "src/**/*.java",
-        ":statslog-captiveportallogin-java-gen",
     ],
     static_libs: [
         "androidx.annotation_annotation",
@@ -48,6 +47,7 @@ android_library {
         "metrics-constants-protos",
         "modules-utils-build",
         "net-utils-connectivity-apks",
+        "statslog-captiveportallogin",
     ],
     libs: [
         "framework-configinfrastructure.stubs.module_lib",
@@ -108,13 +108,14 @@ android_library {
     },
 }
 
-genrule {
-    name: "statslog-captiveportallogin-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module captive_portal_login" +
-        " --javaPackage com.android.os.corenetworking.captiveportallogin --javaClass CaptivePortalLoginStatsLog" +
-        " --minApiLevel 30",
-    out: ["com/android/os/corenetworking/captiveportallogin/CaptivePortalLoginStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-captiveportallogin",
+    module_name: "captive_portal_login",
+    package_name: "com.android.os.corenetworking.captiveportallogin",
+    class_name: "CaptivePortalLoginStatsLog",
+    libs: ["framework-statsd.stubs.module_lib"],
+    sdk_version: "module_current",
+    min_sdk_version: "31",
 }
 
 aconfig_declarations {
