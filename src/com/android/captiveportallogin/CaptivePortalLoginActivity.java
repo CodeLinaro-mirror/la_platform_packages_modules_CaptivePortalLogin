@@ -129,6 +129,7 @@ import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
 import androidx.core.content.FileProvider;
+import androidx.core.content.IntentCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.captiveportallogin.flags.Flags;
@@ -959,7 +960,8 @@ public class CaptivePortalLoginActivity extends Activity {
         mCaptivePortalLoginMetrics.reset();
         // Initialize the feature flag after CaptivePortalLoginActivity is created, otherwise, the
         // context is still null and throw NPE when fetching the package manager from context.
-        mCaptivePortal = getIntent().getParcelableExtra(ConnectivityManager.EXTRA_CAPTIVE_PORTAL);
+        mCaptivePortal = IntentCompat.getParcelableExtra(
+                getIntent(), ConnectivityManager.EXTRA_CAPTIVE_PORTAL, CaptivePortal.class);
         final PersistentState lastState = (PersistentState) getLastNonConfigurationInstance();
         if (null != lastState) {
             mPersistentState.copyFrom(lastState);
@@ -976,7 +978,8 @@ public class CaptivePortalLoginActivity extends Activity {
         }
         mCm = getSystemService(ConnectivityManager.class);
         mDpm = getSystemService(DevicePolicyManager.class);
-        mNetwork = getIntent().getParcelableExtra(ConnectivityManager.EXTRA_NETWORK);
+        mNetwork = IntentCompat.getParcelableExtra(
+                getIntent(), ConnectivityManager.EXTRA_NETWORK, Network.class);
         mNetwork = mNetwork.getPrivateDnsBypassingCopy();
         final CaptivePortalData capportData = getCapportData();
         final boolean optedInToCustomTabs;

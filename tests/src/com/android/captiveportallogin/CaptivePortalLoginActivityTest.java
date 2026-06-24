@@ -126,6 +126,7 @@ import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
+import androidx.core.os.BundleCompat;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.web.webdriver.Locator;
@@ -1708,7 +1709,8 @@ public class CaptivePortalLoginActivityTest {
     }
 
     private void verifyIntentExtrasForForceWebview(final Bundle intentExtras) {
-        assertEquals(mNetwork, intentExtras.getParcelable(EXTRA_NETWORK));
+        assertEquals(mNetwork, BundleCompat.getParcelable(
+                intentExtras, EXTRA_NETWORK, Network.class));
         assertEquals(TEST_URL, intentExtras.getString(EXTRA_CAPTIVE_PORTAL_URL));
         assertEquals(TEST_USERAGENT,
                 intentExtras.getString(EXTRA_CAPTIVE_PORTAL_USER_AGENT));
