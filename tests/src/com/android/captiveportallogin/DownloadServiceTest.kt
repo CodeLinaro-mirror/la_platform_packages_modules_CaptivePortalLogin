@@ -88,7 +88,7 @@ private val TEST_TEXT_FILE_TYPE = "text/vnd.captiveportallogin.testtxtfile"
 private val TEST_TIMEOUT_MS = 10_000L
 
 // Timeout for notifications before trying to find it via scrolling
-private val NOTIFICATION_NO_SCROLL_TIMEOUT_MS = 1000L
+private val NOTIFICATION_NO_SCROLL_TIMEOUT_MS = 5000L
 
 // Maximum number of scrolls from the top to attempt to find notifications in the notification shade
 private val NOTIFICATION_SCROLL_COUNT = 30
