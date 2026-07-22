@@ -121,6 +121,7 @@ import android.webkit.WebView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.browser.customtabs.CustomTabsCallback;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
@@ -1639,7 +1640,8 @@ public class CaptivePortalLoginActivityTest {
         verifyWebViewInitialization();
     }
 
-    private void findMoreButtonAndClickTheMenuItem(final int menuItemIndex) throws Exception {
+    private void findMoreButtonAndClickTheMenuItem(
+            @StringRes final int menuItemTextRes) throws Exception {
         final UiDevice device = UiDevice.getInstance(getInstrumentation());
         device.waitForIdle();
         final BySelector moreButtonSelector = makeMoreButtonSelector();
@@ -1651,26 +1653,23 @@ public class CaptivePortalLoginActivityTest {
 
         device.waitForIdle();
 
-        // Choosing the menu item by index is not a great solution because there is no
-        // guarantee that Chrome will never change the order of the menus. This is only
-        // the index of the menu added by the captive portal login activity and this test
-        // assumes they are all at the top, which is the current chrome behavior.
-        final UiSelector menuItemSelector =
-                new UiSelector().className("android.widget.TextView").instance(menuItemIndex);
+        final String menuItemText = getInstrumentation().getContext().getString(menuItemTextRes);
+        final UiSelector menuItemSelector = new UiSelector().text(menuItemText);
         final UiObject menuItem = device.findObject(menuItemSelector);
-        assertTrue("The expected menu item was not found.",
+        assertTrue("The expected menu item with text '" + menuItemText + "' was not found.",
                 menuItem.waitForExists(TEST_TIMEOUT_MS));
         menuItem.click();
 
         device.waitForIdle();
     }
 
-    private MockCaptivePortal runCustomTabsMenuItemsTest(final int menuItemIndex) throws Exception {
+    private MockCaptivePortal runCustomTabsMenuItemsTest(
+            @StringRes final int menuItemTextRes) throws Exception {
         // Turn on the screen and dismiss the keyguard, allow UI automation to select the button.
         ActivityScenario.launch(RequestDismissKeyguardActivity.class);
 
         final MockCaptivePortal cp = prepareRealCustomTabs();
-        findMoreButtonAndClickTheMenuItem(menuItemIndex);
+        findMoreButtonAndClickTheMenuItem(menuItemTextRes);
         return cp;
     }
 
@@ -1688,7 +1687,7 @@ public class CaptivePortalLoginActivityTest {
         // such as aosp platforms, then skip this test.
         assumeTrue(isChromeDefaultBrowser());
         final MockCaptivePortal cp =
-                runCustomTabsMenuItemsTest(CUSTOM_TAB_MENU_ITEM_DO_NOT_USE_THIS_NETWORK);
+                runCustomTabsMenuItemsTest(R.string.action_do_not_use_network);
         checkActivityEventuallyDestroyed();
         assertEquals(1, cp.mSetDelegateUidTimes);
         assertEquals(1, cp.mIgnoreTimes);
@@ -1702,7 +1701,7 @@ public class CaptivePortalLoginActivityTest {
         // such as aosp platforms, then skip this test.
         assumeTrue(isChromeDefaultBrowser());
         final MockCaptivePortal cp =
-                runCustomTabsMenuItemsTest(CUSTOM_TAB_MENU_ITEM_USE_THIS_NETWORK);
+                runCustomTabsMenuItemsTest(R.string.action_use_network);
         checkActivityEventuallyDestroyed();
         assertEquals(1, cp.mSetDelegateUidTimes);
         assertEquals(1, cp.mUseTimes);
@@ -1725,7 +1724,7 @@ public class CaptivePortalLoginActivityTest {
         // such as aosp platforms, then skip this test.
         assumeTrue(isChromeDefaultBrowser());
         doNothing().when(sConnectivityManager).startCaptivePortalApp(any(), any());
-        runCustomTabsMenuItemsTest(CUSTOM_TAB_MENU_ITEM_USE_CLASSIC_VIEW);
+        runCustomTabsMenuItemsTest(R.string.action_use_classic_view);
         final ArgumentCaptor<Bundle> bundleCaptor = ArgumentCaptor.forClass(Bundle.class);
         verify(sConnectivityManager, timeout(TEST_TIMEOUT_MS)).startCaptivePortalApp(eq(mNetwork),
                 bundleCaptor.capture());
