@@ -519,14 +519,28 @@ public class CaptivePortalLoginActivity extends Activity {
 
     @Override
     protected void onPause() {
+        Log.d(TAG, "onPause");
         mIsResumed = false;
         super.onPause();
     }
 
     @Override
     protected void onResume() {
+        Log.d(TAG, "onResume");
         mIsResumed = true;
         super.onResume();
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(TAG, "onRestart");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Log.d(TAG, "onNewIntent: " + intent);
     }
 
     @VisibleForTesting
@@ -906,6 +920,7 @@ public class CaptivePortalLoginActivity extends Activity {
 
     @Override
     public Object onRetainNonConfigurationInstance() {
+        Log.d(TAG, "onRetainNonConfigurationInstance");
         return mPersistentState;
     }
 
@@ -1031,10 +1046,12 @@ public class CaptivePortalLoginActivity extends Activity {
         mNetworkCallback = new NetworkCallback() {
             @Override
             public void onLost(Network lostNetwork) {
+                Log.d(TAG, "onLost: " + lostNetwork);
                 // If the network disappears while the app is up, exit.
                 if (mNetwork.equals(lostNetwork) && !done(Result.UNWANTED)) {
                     // If done was already called, for example because the user logged in, just
                     // finish the activity.
+                    Log.d(TAG, "onLost() triggered finishAndRemoveTask()");
                     finishAndRemoveTask();
                 }
             }
@@ -1370,6 +1387,7 @@ public class CaptivePortalLoginActivity extends Activity {
 
     @Override
     public void onStop() {
+        Log.d(TAG, "onStop");
         super.onStop();
         cancelPendingTask();
     }
@@ -1415,11 +1433,15 @@ public class CaptivePortalLoginActivity extends Activity {
         // system. It will retain persistent state with onRetainNonConfigurationInstance,
         // and therefore the connection must not be severed just yet.
         if (!isChangingConfigurations()) {
+            Log.d(TAG, "onDestroy: has serviceConnection=" + (mPersistentState.mServiceConnection
+                    != null));
             if (null != mPersistentState.mServiceConnection) {
                 getContextForCustomTabsBinding().unbindService(mPersistentState.mServiceConnection);
                 mPersistentState.mServiceConnection = null;
             }
             mPersistentState.mInstanceToken = null;
+        } else {
+            Log.d(TAG, "onDestroy: isChangingConfigurations=true");
         }
 
         final WebView webview = (WebView) findViewById(R.id.webview);
@@ -1459,6 +1481,8 @@ public class CaptivePortalLoginActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        Log.d(TAG, String.format("onActivityResult: requestCode=%d, resultCode=%d",
+                requestCode, resultCode));
         if (requestCode == ACTIVITY_REQUEST_CUSTOM_TABS) {
             // Close the app if the user closed the browser activity (for example by using the back
             // gesture on the first page).
