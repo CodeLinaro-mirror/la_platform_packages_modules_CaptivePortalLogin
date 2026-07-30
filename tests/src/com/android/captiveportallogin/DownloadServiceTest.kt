@@ -58,6 +58,7 @@ import java.nio.charset.StandardCharsets
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.SynchronousQueue
 import java.util.concurrent.TimeUnit.MILLISECONDS
+import java.util.regex.Pattern
 import kotlin.math.min
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -79,7 +80,9 @@ import org.mockito.Mockito.verify
 private val TEST_FILESIZE = 1_000_000 // 1MB
 private val TEST_USERAGENT = "Test UserAgent"
 private val TEST_URL = "https://test.download.example.com/myfile"
-private val NOTIFICATION_SHADE_TYPE = "com.android.systemui:id/notification_stack_scroller"
+private val NOTIFICATION_SHADE_RE_STR =
+    ".*:id/(notification_stack_scroller|notifications_container)"
+private val NOTIFICATION_SHADE_RE = Pattern.compile(NOTIFICATION_SHADE_RE_STR)
 
 // Test text file registered in the test manifest to be opened by a test activity
 private val TEST_TEXT_FILE_EXTENSION = "testtxtfile"
@@ -496,11 +499,11 @@ class DownloadServiceTest {
     private fun openNotificationShade() {
         device.wakeUp()
         device.openNotification()
-        assertTrue(device.wait(Until.hasObject(By.res(NOTIFICATION_SHADE_TYPE)), TEST_TIMEOUT_MS))
+        assertTrue(device.wait(Until.hasObject(By.res(NOTIFICATION_SHADE_RE)), TEST_TIMEOUT_MS))
     }
 
     private fun findNotification(selector: UiSelector): UiObject {
-        val shadeScroller = UiScrollable(UiSelector().resourceId(NOTIFICATION_SHADE_TYPE))
+        val shadeScroller = UiScrollable(UiSelector().resourceIdMatches(NOTIFICATION_SHADE_RE_STR))
                 .setSwipeDeadZonePercentage(NOTIFICATION_SCROLL_DEAD_ZONE_PERCENT)
 
         // Optimistically wait for the notification without scrolling (scrolling is slow)
