@@ -287,7 +287,9 @@ class DownloadServiceTest {
         assumeCanDisplayNotifications()
 
         val inputStream1 = TestInputStream()
-        doReturn(inputStream1).`when`(connection).inputStream
+        val inputStream2 = TestInputStream()
+        doReturn(inputStream1).doReturn(inputStream2).`when`(connection).inputStream
+        doReturn(TEST_FILESIZE.toLong()).doReturn(-1L).`when`(connection).contentLengthLong
 
         val testFile1 = createTestFile()
         val testFile2 = createTestFile()
@@ -319,11 +321,6 @@ class DownloadServiceTest {
         assertEquals(0, TEST_FILESIZE % 100)
         assertTrue(TEST_FILESIZE / 100 > 0)
         inputStream1.setAvailable(TEST_FILESIZE / 100)
-
-        // Setup the connection for the next download with indeterminate progress
-        val inputStream2 = TestInputStream()
-        doReturn(inputStream2).`when`(connection).inputStream
-        doReturn(-1L).`when`(connection).contentLengthLong
 
         // Allow the first download to finish
         inputStream1.setAvailable(TEST_FILESIZE)
