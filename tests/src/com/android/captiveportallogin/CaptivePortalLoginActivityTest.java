@@ -1647,17 +1647,18 @@ public class CaptivePortalLoginActivityTest {
         final BySelector moreButtonSelector = makeMoreButtonSelector();
         assertEventuallyTrue("The Custom Tab more button was not found.", TEST_TIMEOUT_MS,
                 () -> device.findObject(moreButtonSelector) != null);
-        final UiObject2 moreButton = device.findObject(moreButtonSelector);
-
-        moreButton.click();
-
-        device.waitForIdle();
-
         final String menuItemText = getInstrumentation().getContext().getString(menuItemTextRes);
+        assertEventuallyTrue("The more button menu was not opened.", TEST_TIMEOUT_MS, 200L,
+                () -> {
+                    final UiObject2 btn = device.findObject(moreButtonSelector);
+                    if (btn == null) return false;
+                    btn.click();
+                    device.waitForIdle();
+                    return device.hasObject(By.text(menuItemText));
+                });
+
         final UiSelector menuItemSelector = new UiSelector().text(menuItemText);
         final UiObject menuItem = device.findObject(menuItemSelector);
-        assertTrue("The expected menu item with text '" + menuItemText + "' was not found.",
-                menuItem.waitForExists(TEST_TIMEOUT_MS));
         menuItem.click();
 
         device.waitForIdle();
