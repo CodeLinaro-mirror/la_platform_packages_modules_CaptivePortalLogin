@@ -522,7 +522,7 @@ public class CaptivePortalLoginActivityTest {
 
     @BeforeClass
     public static void setUpClass() throws Exception {
-        if (!isChromeDefaultBrowser()) {
+        if (!isChromeDefaultBrowserAndSupportsMultiNetworking()) {
             return;
         }
         // TODO: to use --disable-fre and stop using the engagement signals.
@@ -1469,6 +1469,7 @@ public class CaptivePortalLoginActivityTest {
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_privateDnsOn_bypassVpnOrPrivateDnsSuccess()
             throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = makeLinkPropertiesWithPrivateDns();
         runCaptivePortalUsingCustomTabsTest(true /* isDelegateUidSetSuccessfully */, lp);
     }
@@ -1480,6 +1481,7 @@ public class CaptivePortalLoginActivityTest {
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_privateDnsOn_bypassVpnOrPrivateDnsFailure()
             throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = makeLinkPropertiesWithPrivateDns();
         runCaptivePortalUsingCustomTabsTest(false /* isDelegateUidSetSuccessfully */, lp);
     }
@@ -1488,6 +1490,7 @@ public class CaptivePortalLoginActivityTest {
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_privateDnsOff_bypassVpnOrPrivateDnsSuccess()
             throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = new LinkProperties();
         runCaptivePortalUsingCustomTabsTest(true /* isDelegateUidSetSuccessfully */, lp);
     }
@@ -1496,6 +1499,7 @@ public class CaptivePortalLoginActivityTest {
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_privateDnsOff_bypassVpnOrPrivateDnsFailure()
             throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = new LinkProperties();
         runCaptivePortalUsingCustomTabsTest(false /* isDelegateUidSetSuccessfully */, lp);
     }
@@ -1503,6 +1507,7 @@ public class CaptivePortalLoginActivityTest {
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_navigationEventBeforeCapabilitiesChanged() {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         // Verify that onNavigationEvent does not crash when called before
         // handleCapabilitiesChanged (mIsPortal is still null).
         final LinkProperties lp = new LinkProperties();
@@ -1524,7 +1529,7 @@ public class CaptivePortalLoginActivityTest {
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_closeAppWhenClosingCustomTab() throws Exception {
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         prepareRealCustomTabs();
         final UiDevice device = UiDevice.getInstance(getInstrumentation());
         device.waitForIdle();
@@ -1541,6 +1546,7 @@ public class CaptivePortalLoginActivityTest {
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalUsingCustomTabs_privateDnsOnWhileCustomTabActive()
             throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = new LinkProperties();
         runCaptivePortalUsingCustomTabsTest(true /* isDelegateUidSetSuccessfully */, lp);
 
@@ -1674,10 +1680,12 @@ public class CaptivePortalLoginActivityTest {
         return cp;
     }
 
-    private static boolean isChromeDefaultBrowser() {
+    private static boolean isChromeDefaultBrowserAndSupportsMultiNetworking() {
+        final Context context = getApplicationContext();
         final String defaultBrowser = CustomTabsClient.getPackageName(
-                getApplicationContext(), null /* packages */);
-        return Objects.equals(defaultBrowser, "com.android.chrome");
+                context, null /* packages */);
+        return Objects.equals(defaultBrowser, "com.android.chrome")
+                && CustomTabsClient.isSetNetworkSupported(context, defaultBrowser);
     }
 
     @Test
@@ -1686,7 +1694,7 @@ public class CaptivePortalLoginActivityTest {
         // This test requires to launch a custom tab provider Chrome and depends on the
         // specific UI of chrome. For those platforms without chrome browser installed
         // such as aosp platforms, then skip this test.
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final MockCaptivePortal cp =
                 runCustomTabsMenuItemsTest(R.string.action_do_not_use_network);
         checkActivityEventuallyDestroyed();
@@ -1700,7 +1708,7 @@ public class CaptivePortalLoginActivityTest {
         // This test requires to launch a custom tab provider Chrome and depends on the
         // specific UI of chrome. For those platforms without chrome browser installed
         // such as aosp platforms, then skip this test.
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final MockCaptivePortal cp =
                 runCustomTabsMenuItemsTest(R.string.action_use_network);
         checkActivityEventuallyDestroyed();
@@ -1723,7 +1731,7 @@ public class CaptivePortalLoginActivityTest {
         // This test requires to launch a custom tab provider Chrome and depends on the
         // specific UI of chrome. For those platforms without chrome browser installed
         // such as aosp platforms, then skip this test.
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         doNothing().when(sConnectivityManager).startCaptivePortalApp(any(), any());
         runCustomTabsMenuItemsTest(R.string.action_use_classic_view);
         final ArgumentCaptor<Bundle> bundleCaptor = ArgumentCaptor.forClass(Bundle.class);
@@ -1772,6 +1780,7 @@ public class CaptivePortalLoginActivityTest {
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCaptivePortalMetrics_useCustomTabs_dismissed() throws Exception {
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         final LinkProperties lp = new LinkProperties();
         runCaptivePortalUsingCustomTabsTest(true /* isDelegateUidSetSuccessfully */, lp);
 
@@ -1853,7 +1862,7 @@ public class CaptivePortalLoginActivityTest {
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testSecondaryToolbarView() throws Exception {
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         prepareRealCustomTabs();
         final UiDevice device = UiDevice.getInstance(getInstrumentation());
         final Context context = getInstrumentation().getContext();
@@ -1909,7 +1918,7 @@ public class CaptivePortalLoginActivityTest {
     @Test
     @FeatureFlag(name = CAPTIVE_PORTAL_CUSTOM_TABS, enabled = true)
     public void testCustomTabsHandlesCorsRequests() throws Exception {
-        assumeTrue(isChromeDefaultBrowser());
+        assumeTrue(isChromeDefaultBrowserAndSupportsMultiNetworking());
         assumeTrue(mPackageManager.hasSystemFeature(FEATURE_WIFI));
         final String testUrl = "https://captiveportaltest.androidtesting.org";
         final Network wifiNetwork = mConnectUtil.ensureWifiValidated();
