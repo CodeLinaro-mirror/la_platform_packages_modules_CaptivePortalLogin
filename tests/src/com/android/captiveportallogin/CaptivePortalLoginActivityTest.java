@@ -145,9 +145,9 @@ import com.android.testutils.ConnectUtil;
 import com.android.testutils.DevSdkIgnoreRule.IgnoreAfter;
 import com.android.testutils.DevSdkIgnoreRule.IgnoreUpTo;
 import com.android.testutils.DevSdkIgnoreRunner;
+import com.android.testutils.SetFeatureFlagsRule;
+import com.android.testutils.SetFeatureFlagsRule.FeatureFlag;
 import com.android.testutils.TestNetworkTracker;
-import com.android.testutils.com.android.testutils.SetFeatureFlagsRule;
-import com.android.testutils.com.android.testutils.SetFeatureFlagsRule.FeatureFlag;
 
 import org.junit.After;
 import org.junit.Before;
