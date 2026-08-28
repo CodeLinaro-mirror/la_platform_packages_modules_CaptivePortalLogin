@@ -142,7 +142,6 @@ import androidx.test.uiautomator.Until;
 
 import com.android.net.module.util.CollectionUtils;
 import com.android.testutils.ConnectUtil;
-import com.android.testutils.DevSdkIgnoreRule;
 import com.android.testutils.DevSdkIgnoreRule.IgnoreAfter;
 import com.android.testutils.DevSdkIgnoreRule.IgnoreUpTo;
 import com.android.testutils.DevSdkIgnoreRunner;
@@ -237,8 +236,6 @@ public class CaptivePortalLoginActivityTest {
                 }
                 return null;
             }, (name) -> sFeatureFlags.getOrDefault(name, null));
-    @Rule
-    public final DevSdkIgnoreRule mIgnoreRule = new DevSdkIgnoreRule();
 
     public static class InstrumentedCaptivePortalLoginActivity extends CaptivePortalLoginActivity {
         private final CompletableFuture<Intent> mForegroundServiceStart = new CompletableFuture<>();
